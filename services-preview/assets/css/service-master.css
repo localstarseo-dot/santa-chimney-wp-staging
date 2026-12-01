@@ -921,7 +921,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  padding-block: 0;
   color: #ffffff;
   background-color: #0b0f11;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
@@ -945,7 +945,7 @@
 }
 
 #scs-service-stats .scs-lp__container {
-  width: min(calc(100% - 2rem), 1320px);
+  width: 100%;
   margin-inline: auto;
 }
 
@@ -995,8 +995,6 @@
   min-width: 0;
   overflow: hidden;
   background: #111619;
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  border-radius: 16px;
 }
 
 #scs-service-stats .scs-stats-pro__panel::before {
@@ -1023,6 +1021,8 @@
   min-height: 150px;
   flex-direction: column;
   justify-content: center;
+  align-items: center;
+  text-align: center;
   padding: clamp(0.9rem, 1.8vw, 1.25rem);
   margin: 0;
 }
@@ -1118,12 +1118,8 @@
 /* Small tablet and mobile */
 
 @media (max-width: 720px) {
-  #scs-service-stats {
-    padding-block: 1.5rem;
-  }
-
   #scs-service-stats .scs-lp__container {
-    width: min(calc(100% - 1.25rem), 1320px);
+    width: 100%;
   }
 
   #scs-service-stats .scs-stats-pro__panel {
@@ -1165,11 +1161,6 @@
 
   #scs-service-stats .scs-stats-pro__item {
     min-height: 100px;
-    display: grid;
-    grid-template-columns: 42px minmax(0, 1fr);
-    align-items: center;
-    align-content: center;
-    gap: 0 0.85rem;
   }
 
   #scs-service-stats .scs-stats-pro__item:not(:last-child),
@@ -1179,13 +1170,7 @@
   }
 
   #scs-service-stats .scs-stats-pro__icon {
-    grid-row: 1 / 3;
-    margin: 0;
-  }
-
-  #scs-service-stats .scs-stats-pro__number,
-  #scs-service-stats .scs-stats-pro__label {
-    grid-column: 2;
+    margin-bottom: 0.5rem;
   }
 }
 
@@ -1292,8 +1277,8 @@
 .sc-service__faq .sc-service__section-head h2 {
   margin: 0 auto 16px;
   color: #17191c;
-  font-family: inherit;
-  font-size: clamp(34px, 5vw, 58px);
+  font-family: "Roboto Slab", Georgia, serif;
+  font-size: clamp(30px, 4.3vw, 54px);
   font-weight: 900;
   letter-spacing: -0.045em;
   line-height: 1.02;
@@ -1548,10 +1533,6 @@
   max-width: 760px;
 }
 
-.sc-service__signs {
-  margin-top: clamp(32px, 6vw, 64px);
-}
-
 .sc-service__signs h2 {
   text-align: center;
   margin-bottom: clamp(20px, 4vw, 36px);
@@ -1660,11 +1641,6 @@
   margin: 0 auto clamp(24px, 4vw, 44px);
 }
 
-.sc-service__pricing-heading .sc-service__mascot {
-  flex: 0 0 auto;
-  width: clamp(64px, 9vw, 112px);
-  margin: 0;
-}
 
 .sc-service__pricing-heading h2 {
   margin-bottom: 0;
@@ -1719,10 +1695,6 @@
   text-align: center;
 }
 
-.sc-service__team #service-team-title .sc-service__mascot {
-  flex: 0 0 auto;
-  width: clamp(48px, 6vw, 72px);
-}
 
 .sc-service__team .sc-service__areas {
   display: grid;
@@ -1736,8 +1708,8 @@
   padding: 5px 6px;
   border: 1px solid #dccdc5;
   border-radius: 7px;
-  background: #fff;
-  color: #941416;
+  background: #ad1821;
+  color: #fff;
   font-size: 0.85rem;
   line-height: 1.3;
 }
@@ -1745,7 +1717,7 @@
 .sc-service__team .sc-service__coverage .sc-service__areas a:hover,
 .sc-service__team .sc-service__coverage .sc-service__areas a:focus-visible {
   border-color: var(--red);
-  background: #fff5f2;
+  background: #84131a;
 }
 
 @media (max-width: 900px) {
@@ -1802,5 +1774,234 @@
 @media (max-width: 600px) {
   .sc-service__approach .sc-service__cards {
     grid-template-columns: 1fr;
+  }
+}
+
+.sc-service__signs-grid--seven > li:nth-child(4) {
+  grid-column-start: auto;
+}
+
+@media (min-width: 1001px) {
+  .sc-service__signs-grid--seven > li:last-child {
+    grid-column: 3 / span 2;
+  }
+}
+
+.sc-service__signs:has(.sc-service__signs-grid--seven) > p {
+  max-width: 760px;
+  margin: 18px auto;
+  text-align: center;
+}
+
+
+
+
+
+
+.sc-service__section.sc-service__repair-dark {
+  color: #fff;
+  background: radial-gradient(circle at 0 0, #bb1b1c30, transparent 28rem), #101518;
+}
+
+.sc-service__repair-dark .sc-service__row,
+.sc-service__repair-dark .sc-service__cards article {
+  background: #192126;
+  border-color: #ffffff2e;
+}
+
+.sc-service__repair-dark .sc-service__cards article {
+  border-top-color: #d54146;
+}
+
+.sc-service__repair-dark p {
+  color: #d7dee3;
+}
+
+.sc-service__repair-dark a:not(.sc-service__button) {
+  color: #ffc0ae;
+}
+
+.sc-service__repair-dark.sc-service__why .sc-service__cards article {
+  color: #fff;
+}
+
+.sc-service__repair-dark .sc-service__row:nth-of-type(odd) {
+  background: #fff;
+  color: var(--ink);
+  border-color: var(--sc-service-border);
+}
+
+.sc-service__repair-dark .sc-service__row:nth-of-type(odd) p {
+  color: #4d5860;
+}
+
+.sc-service__repair-dark .sc-service__row:nth-of-type(odd) a {
+  color: #a21619;
+}
+
+.sc-service__hero-content {
+  width: min(100%, 980px);
+  margin-inline: auto;
+}
+
+.sc-service__hero #repair-title {
+  margin-inline: auto;
+  text-wrap: balance;
+}
+
+.sc-service__hero-content > p {
+  max-width: 760px;
+}
+
+.sc-service__testimonials > .sc-service__container,
+.sc-service__related > .sc-service__container,
+.sc-service__faq.sc-service__container {
+  width: calc(100% - clamp(32px, 5vw, 80px));
+  max-width: none;
+}
+
+.sc-service__faq .sc-service__section-head {
+  max-width: 1120px;
+}
+
+.sc-service__repair-dark .sc-service__section-head:has(#repair-services-title),
+.sc-service__decision .sc-service__section-head {
+  max-width: min(100%, 1040px);
+  text-align: center;
+}
+
+.sc-service p.sc-service__resource {
+  margin: 12px auto 0;
+}
+
+.sc-service__pricing-heading {
+  text-align: center;
+}
+
+.sc-service__team > .sc-service__split > .sc-service__photo .sc-service__mascot--team-photo {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  width: clamp(54px, 7vw, 86px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px #0006);
+}
+
+@media (min-width: 1100px) {
+  .sc-service__team #service-team-title {
+    font-size: clamp(23px, 2.05vw, 32px);
+  }
+
+  .sc-service__team #service-team-title > span,
+  #repair-services-title {
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 600px) {
+  .sc-service__hero #repair-title {
+    font-size: clamp(28px, 8vw, 38px);
+  }
+
+  .sc-service__hero .sc-service__actions {
+    width: 100%;
+  }
+}
+
+.sc-service--repair {
+  --repair-accent: linear-gradient(90deg, #c9202f 25%, #d89238);
+  --repair-glow: rgb(201 32 47 / 7%);
+}
+
+.sc-service--repair > .sc-service__section {
+  position: relative;
+}
+
+.sc-service--repair > .sc-service__section::before {
+  position: absolute;
+  inset: 0 clamp(16px, 6vw, 96px) auto;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #c9202f40 34%, #d8923859 66%, transparent);
+  content: "";
+  pointer-events: none;
+}
+
+.sc-service--repair > .sc-service__section:has(.sc-service__signs),
+.sc-service--repair > .sc-service__testimonials {
+  background-image: radial-gradient(ellipse at 50% 0, var(--repair-glow), transparent 58%);
+}
+
+.sc-service--repair > .sc-service__pricing {
+  background-image: radial-gradient(ellipse at 95% 0, #d8923816, transparent 55%);
+}
+
+.sc-service--repair :is(
+  .sc-service__section-head h2,
+  .sc-service__signs > h2,
+  .sc-service__reviews > h2,
+  .sc-service__pricing-heading > h2,
+  .sc-service__related h2
+)::after {
+  display: block;
+  width: 46px;
+  height: 3px;
+  margin: 14px auto 0;
+  border-radius: 3px;
+  background: var(--repair-accent);
+  content: "";
+}
+
+.sc-service--repair :is(.sc-service__related-grid a, .sc-service__faq details):focus-within {
+  border-color: #c9202f;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sc-service--repair :is(
+    .sc-service__signs-grid > li,
+    .sc-service__pricing-details > div,
+    .sc-service__row,
+    .sc-service__related-grid a
+  ):hover {
+    border-color: #c9202f;
+    box-shadow: 0 10px 28px #71141b24;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sc-service--repair .sc-service__heading-enter {
+    animation: sc-service-heading-enter 360ms ease-out;
+  }
+
+  .sc-service--repair :is(
+    .sc-service__signs-grid > li,
+    .sc-service__pricing-details > div,
+    .sc-service__row,
+    .sc-service__related-grid a
+  ) {
+    transition: border-color 180ms ease, box-shadow 180ms ease;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .sc-service--repair :is(.sc-service__signs-grid > li, .sc-service__pricing-details > div) {
+      transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .sc-service--repair :is(.sc-service__signs-grid > li, .sc-service__pricing-details > div):hover {
+      transform: translateY(-3px);
+    }
+  }
+}
+
+@keyframes sc-service-heading-enter {
+  from {
+    opacity: 0.82;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
   }
 }

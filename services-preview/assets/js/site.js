@@ -243,3 +243,20 @@
     schedule();
   });
 })();
+
+(function () {
+  const page = document.querySelector(".sc-service--repair");
+  if (!page || !("IntersectionObserver" in window) ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+  const headings = page.querySelectorAll(":scope > .sc-service__section h2");
+  const observer = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add("sc-service__heading-enter");
+      observer.unobserve(target);
+    }
+  }, { threshold: 0.5 });
+
+  headings.forEach(heading => observer.observe(heading));
+})();
