@@ -159,9 +159,13 @@
 
 <section class="sc-service__hero" aria-labelledby="inspection-title">
 <img class="sc-service__hero-image" fetchpriority="high" src="../../assets/images/chimney-inspections-v2/01-chimney-inspection-hero-austin-tx.jpg" width="1440" height="960" alt="" decoding="async">
+<template data-hero-slides>
+  <img src="../../assets/images/chimney-inspections-v2/03-chimney-crown-masonry-inspection.jpg" alt="" decoding="async">
+  <img src="../../assets/images/chimney-inspections-v2/04-chimney-flue-camera-inspection.jpg" alt="" decoding="async">
+</template>
 <div class="sc-service__hero-content">
 <h1 id="inspection-title">Chimney Inspections in Austin, TX</h1>
-<p>You don't need to know the cause before you call. A chimney inspection shows you what's really going on. Our technician checks for soot and creosote buildup, blockages, cracks, worn masonry, and signs of water getting in. Then he explains what he found and what the next step should be.</p>
+<p>Our technician checks for buildup, blockages, cracks, and signs of water entry, then explains what we found and what to do next.</p>
 <div class="sc-service__actions"><a class="sc-service__button" href="https://online-booking.workiz.com/?ac=0245991a37759fe4fbdd2ca3a2aea52c72938a4e0fd630eba2b4b062a5e4f580">Book Chimney Inspection</a><a class="sc-service__button sc-service__button--outline" href="tel:+15129370590">Call (512) 937-0590</a></div>
 <div class="sc-ads-trust" aria-label="Santa Chimney Sweep reviews and credentials">
       <div class="sc-ads-trust__reviews">
@@ -430,7 +434,12 @@
 <section class="sc-service__section sc-service__related" aria-labelledby="other-services-title">
   <div class="sc-service__container">
     <h2 id="other-services-title">Related Services</h2>
-    <ul class="sc-service__related-grid" role="list" tabindex="0" aria-label="Related services">
+    <div class="sc-service__related-controls" hidden>
+      <button type="button" data-related-step="-1" aria-label="Previous service" aria-controls="other-services-track"><span aria-hidden="true">←</span></button>
+      <button type="button" data-related-pause aria-controls="other-services-track">Pause</button>
+      <button type="button" data-related-step="1" aria-label="Next service" aria-controls="other-services-track"><span aria-hidden="true">→</span></button>
+    </div>
+    <ul id="other-services-track" class="sc-service__related-grid" role="list" tabindex="0" aria-label="Related services">
       <li>
         <a href="../../chimney-sweeping/" aria-labelledby="other-service-chimney-sweeping">
           <img src="../../assets/images/service-cards/chimney-sweeping.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
@@ -502,31 +511,11 @@
         </a>
       </li>
       <li>
-        <a href="../../dryer-vent-repair/" aria-labelledby="other-service-dryer-vent-repair">
-          <img src="../../assets/images/service-cards/dryer-vent-repair.webp" width="372" height="514" alt="" loading="lazy" decoding="async">
-          <div class="sc-service__related-copy">
-            <h3 id="other-service-dryer-vent-repair">Dryer Vent Repair &amp; Replacement</h3>
-            <p>Fix or replace damaged dryer vent sections.</p>
-            <span aria-hidden="true">Explore service →</span>
-          </div>
-        </a>
-      </li>
-      <li>
         <a href="../../air-duct-cleaning/" aria-labelledby="other-service-air-duct-cleaning">
           <img src="../../assets/images/service-cards/air-duct-cleaning.webp" width="376" height="514" alt="" loading="lazy" decoding="async">
           <div class="sc-service__related-copy">
             <h3 id="other-service-air-duct-cleaning">Air Duct Cleaning</h3>
             <p>Remove dust and debris from your air ducts.</p>
-            <span aria-hidden="true">Explore service →</span>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a href="../../air-duct-repair/" aria-labelledby="other-service-air-duct-repair">
-          <img src="../../assets/images/service-cards/air-duct-repair.webp" width="494" height="510" alt="" loading="lazy" decoding="async">
-          <div class="sc-service__related-copy">
-            <h3 id="other-service-air-duct-repair">Air Duct Repair &amp; Sealing</h3>
-            <p>Fix damaged ductwork and seal air leaks.</p>
             <span aria-hidden="true">Explore service →</span>
           </div>
         </a>

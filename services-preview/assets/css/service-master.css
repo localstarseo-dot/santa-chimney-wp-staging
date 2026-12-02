@@ -1616,17 +1616,7 @@
   margin-bottom: 0;
 }
 
-.sc-service__signs-safety {
-  margin: 20px auto 0;
-  max-width: 850px;
-  padding: 15px 18px;
-  border-inline-start: 3px solid var(--red);
-  background: #fff;
-}
 
-.sc-service__signs-safety p {
-  margin: 0;
-}
 
 .sc-service__signs .sc-service__checklist {
   gap: 4px;
@@ -2283,9 +2273,6 @@
   margin-inline: auto;
 }
 
-.sc-service--fireplace-repair .sc-service__signs-safety p + p {
-  margin-top: 12px;
-}
 
 .sc-service__fireplace-repair-grid {
   display: grid;
@@ -2581,6 +2568,9 @@
 .sc-service__air-duct-intro .sc-service__air-duct-photo,
 .sc-service__air-duct-intro p:last-child {
   margin: 0;
+}
+
+.sc-service--air-duct-cleaning .sc-service__air-duct-intro .sc-service__section-head {
   text-align: left;
 }
 
@@ -2602,4 +2592,81 @@
   object-fit: cover;
   margin: 0 auto 1.25rem;
   border-radius: 12px;
+}
+
+.sc-service--air-duct-cleaning #air-duct-cleaning-signs {
+  text-align: left;
+}
+
+:is([aria-labelledby="air-duct-cleaning-risks"], [aria-labelledby="air-duct-cleaning-included"]) .sc-service__signs > p,
+[aria-labelledby="air-duct-cleaning-materials"] .sc-service__section-head > p {
+  max-width: 760px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+[aria-labelledby="air-duct-cleaning-materials"] .sc-service__section-head {
+  max-width: none;
+}
+
+[aria-labelledby="air-duct-cleaning-materials"] .sc-service__signs-grid > li {
+  background: #192126;
+  border-color: #ffffff2e;
+  border-top-color: #d54146;
+}
+
+[aria-labelledby="air-duct-cleaning-limits"] .sc-service__section-head {
+  max-width: none;
+}
+
+/* Let full-width section descriptions use the available space. */
+.sc-service > .sc-service__section > .sc-service__container > .sc-service__section-head:has(> p) {
+  max-width: none;
+}
+
+.sc-service > .sc-service__section > .sc-service__container > .sc-service__section-head > p,
+.sc-service > .sc-service__section > .sc-service__signs > p {
+  max-width: 100%;
+  margin-inline: auto;
+  text-align: center;
+  text-wrap: wrap;
+}
+
+.sc-service .sc-service__section :is(.sc-service__section-head, .sc-service__signs, .sc-service__reviews) > p,
+.sc-service .sc-service__team h2 ~ p {
+  text-align: center;
+}
+
+.sc-service__related:has(.sc-service__related-controls:not([hidden])) h2 {
+  margin-bottom: 16px;
+}
+
+.sc-service__related-controls:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.sc-service__related-controls button {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 14px;
+  color: #fff;
+  background: #1c2429;
+  border: 1px solid #ffffff55;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.sc-service__related-controls button:hover {
+  border-color: #ffc0ae;
+  background: #293239;
+}
+
+.sc-service__related-controls button:focus-visible {
+  outline: 3px solid #d89238;
+  outline-offset: 2px;
 }

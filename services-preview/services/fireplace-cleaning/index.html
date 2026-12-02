@@ -158,6 +158,9 @@
 <main id="main-content"><div class="sc-service sc-service--fireplace-cleaning">
 <section class="sc-service__hero" aria-labelledby="fireplace-cleaning-title">
 <img class="sc-service__hero-image" src="../../assets/images/service-cards/fireplace-cleaning.webp" width="640" height="640" alt="" fetchpriority="high" decoding="async">
+<template data-hero-slides>
+  <img src="../../assets/images/01-chimney-sweeping-and-cleaning.webp" alt="" decoding="async">
+</template>
 <div class="sc-service__hero-content">
 <h1 id="fireplace-cleaning-title">Fireplace Cleaning in Austin, TX</h1>
 <p>Santa Chimney Sweep removes ash, soot, and residue from serviceable fireplace areas with professional fireplace cleaning.</p>
@@ -262,7 +265,12 @@
 <section class="sc-service__section sc-service__related" aria-labelledby="other-services-title">
   <div class="sc-service__container">
     <h2 id="other-services-title">Related Services</h2>
-    <ul class="sc-service__related-grid" role="list" tabindex="0" aria-label="Related services">
+    <div class="sc-service__related-controls" hidden>
+      <button type="button" data-related-step="-1" aria-label="Previous service" aria-controls="other-services-track"><span aria-hidden="true">←</span></button>
+      <button type="button" data-related-pause aria-controls="other-services-track">Pause</button>
+      <button type="button" data-related-step="1" aria-label="Next service" aria-controls="other-services-track"><span aria-hidden="true">→</span></button>
+    </div>
+    <ul id="other-services-track" class="sc-service__related-grid" role="list" tabindex="0" aria-label="Related services">
       <li>
         <a href="../../chimney-sweeping/" aria-labelledby="other-service-chimney-sweeping">
           <img src="../../assets/images/service-cards/chimney-sweeping.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
@@ -334,31 +342,11 @@
         </a>
       </li>
       <li>
-        <a href="../../dryer-vent-repair/" aria-labelledby="other-service-dryer-vent-repair">
-          <img src="../../assets/images/service-cards/dryer-vent-repair.webp" width="372" height="514" alt="" loading="lazy" decoding="async">
-          <div class="sc-service__related-copy">
-            <h3 id="other-service-dryer-vent-repair">Dryer Vent Repair &amp; Replacement</h3>
-            <p>Fix or replace damaged dryer vent sections.</p>
-            <span aria-hidden="true">Explore service →</span>
-          </div>
-        </a>
-      </li>
-      <li>
         <a href="../../air-duct-cleaning/" aria-labelledby="other-service-air-duct-cleaning">
           <img src="../../assets/images/service-cards/air-duct-cleaning.webp" width="376" height="514" alt="" loading="lazy" decoding="async">
           <div class="sc-service__related-copy">
             <h3 id="other-service-air-duct-cleaning">Air Duct Cleaning</h3>
             <p>Remove dust and debris from your air ducts.</p>
-            <span aria-hidden="true">Explore service →</span>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a href="../../air-duct-repair/" aria-labelledby="other-service-air-duct-repair">
-          <img src="../../assets/images/service-cards/air-duct-repair.webp" width="494" height="510" alt="" loading="lazy" decoding="async">
-          <div class="sc-service__related-copy">
-            <h3 id="other-service-air-duct-repair">Air Duct Repair &amp; Sealing</h3>
-            <p>Fix damaged ductwork and seal air leaks.</p>
             <span aria-hidden="true">Explore service →</span>
           </div>
         </a>

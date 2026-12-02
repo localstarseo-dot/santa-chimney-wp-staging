@@ -159,6 +159,10 @@
 
 <section class="sc-service__hero" aria-labelledby="wood-stove-services-title">
 <img class="sc-service__hero-image" src="../assets/images/service-cards/wood-stove-services.webp" width="378" height="506" alt="" fetchpriority="high" decoding="async">
+<template data-hero-slides>
+  <img src="../assets/images/wood-stove-services/stovepipe-inspection.jpg" alt="" decoding="async">
+  <img src="../assets/images/wood-stove-services/wood-stove-cleaning.jpg" alt="" decoding="async">
+</template>
 <div class="sc-service__hero-content">
 <h1 id="wood-stove-services-title">Wood Stove Services in Austin, TX</h1>
 <p>Santa Chimney Sweep cleans, inspects, and repairs wood stoves and the pipe that connects them to the chimney. What your stove needs depends on its type, its condition, and how it vents.</p>
@@ -318,7 +322,6 @@
 <li><h3 class="sc-service__icon-heading"><span class="sc-service__icon" aria-hidden="true"><img class="sc-service__icon-image" src="../assets/brand/web/chimney_inspection_magnifier_icon-128.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><span>Stove Not Heating Like It Used To</span></h3><p>Weak heat can come from wet wood, a worn gasket, a damaged baffle, a clogged catalytic combustor, or a partly blocked pipe. Each has a different fix, so our technician checks before recommending one.</p></li>
 <li><h3 class="sc-service__icon-heading"><span class="sc-service__icon" aria-hidden="true"><img class="sc-service__icon-image" src="../assets/brand/web/chimney_liner_installation_icon-128.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><span>Damaged Stovepipe or Connections</span></h3><p>Rust, gaps, loose joints, or missing screws in the pipe between the stove and chimney are a fire and smoke risk. Each joint should be tight and secured according to the connector manufacturer’s instructions.</p></li>
 </ul>
-<aside class="sc-service__signs-safety"><p>If your carbon monoxide alarm goes off, don't troubleshoot the stove. Get everyone outside right away and call 911 from a safe place.</p></aside>
 </div>
 </section>
 
@@ -432,7 +435,12 @@
 <section class="sc-service__section sc-service__related" aria-labelledby="other-services-title">
   <div class="sc-service__container">
     <h2 id="other-services-title">Related Services</h2>
-    <ul class="sc-service__related-grid" role="list" tabindex="0" aria-label="Related services">
+    <div class="sc-service__related-controls" hidden>
+      <button type="button" data-related-step="-1" aria-label="Previous service" aria-controls="other-services-track"><span aria-hidden="true">←</span></button>
+      <button type="button" data-related-pause aria-controls="other-services-track">Pause</button>
+      <button type="button" data-related-step="1" aria-label="Next service" aria-controls="other-services-track"><span aria-hidden="true">→</span></button>
+    </div>
+    <ul id="other-services-track" class="sc-service__related-grid" role="list" tabindex="0" aria-label="Related services">
       <li>
         <a href="../chimney-sweeping/" aria-labelledby="other-service-chimney-sweeping">
           <img src="../assets/images/service-cards/chimney-sweeping.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
@@ -514,31 +522,11 @@
         </a>
       </li>
       <li>
-        <a href="../dryer-vent-repair/" aria-labelledby="other-service-dryer-vent-repair">
-          <img src="../assets/images/service-cards/dryer-vent-repair.webp" width="372" height="514" alt="" loading="lazy" decoding="async">
-          <div class="sc-service__related-copy">
-            <h3 id="other-service-dryer-vent-repair">Dryer Vent Repair &amp; Replacement</h3>
-            <p>Fix or replace damaged dryer vent sections.</p>
-            <span aria-hidden="true">Explore service →</span>
-          </div>
-        </a>
-      </li>
-      <li>
         <a href="../air-duct-cleaning/" aria-labelledby="other-service-air-duct-cleaning">
           <img src="../assets/images/service-cards/air-duct-cleaning.webp" width="376" height="514" alt="" loading="lazy" decoding="async">
           <div class="sc-service__related-copy">
             <h3 id="other-service-air-duct-cleaning">Air Duct Cleaning</h3>
             <p>Remove dust and debris from your air ducts.</p>
-            <span aria-hidden="true">Explore service →</span>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a href="../air-duct-repair/" aria-labelledby="other-service-air-duct-repair">
-          <img src="../assets/images/service-cards/air-duct-repair.webp" width="494" height="510" alt="" loading="lazy" decoding="async">
-          <div class="sc-service__related-copy">
-            <h3 id="other-service-air-duct-repair">Air Duct Repair &amp; Sealing</h3>
-            <p>Fix damaged ductwork and seal air leaks.</p>
             <span aria-hidden="true">Explore service →</span>
           </div>
         </a>
@@ -561,16 +549,6 @@
 <details><summary>Does Santa service catalytic wood stoves?</summary><div><p>Yes. Our technician inspects, cleans, and replaces catalytic combustors, along with their gaskets. A worn combustor often shows up as more smoke from the chimney and weaker heat. Burning only dry, untreated wood helps it last longer.</p></div></details>
 <details><summary>Do you install or replace wood stoves?</summary><div><p>Yes. When a stove can't be repaired, our technician can plan a replacement. That includes matching the new stove to your space, the required clearances, floor protection, and the stovepipe and chimney or liner it connects to. You get a written plan with options before any work begins.</p></div></details>
 <details><summary>What should I do if my carbon monoxide alarm goes off?</summary><div><p>Leave the house right away with everyone inside, and call 911 from a safe place. Don't try to find the problem yourself. Once the home is cleared, our technician can inspect the stove, the stovepipe, and the chimney to find what caused it.</p></div></details>
-</div>
-</section>
-
-<section class="sc-service__section sc-service__repair-dark" aria-labelledby="wood-stove-services-contact">
-<div class="sc-service__container">
-<div class="sc-service__section-head">
-<h2 id="wood-stove-services-contact">Schedule Wood Stove Service in Austin, TX</h2>
-<p>Tell us your stove's brand and model if you know it, what you've noticed, and when it was last cleaned. Let us know if the chimney needs sweeping too, and share your ZIP code. Our technician will take it from there.</p>
-</div>
-<div class="sc-service__actions"><a class="sc-service__button" href="https://online-booking.workiz.com/?ac=0245991a37759fe4fbdd2ca3a2aea52c72938a4e0fd630eba2b4b062a5e4f580">Book Wood Stove Service</a><a class="sc-service__button sc-service__button--outline" href="tel:+15129370590">Call (512) 937-0590</a></div>
 </div>
 </section>
 

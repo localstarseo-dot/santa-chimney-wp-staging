@@ -159,9 +159,13 @@
 
 <section class="sc-service__hero" aria-labelledby="fireplace-repair-title">
 <img class="sc-service__hero-image" src="../assets/images/07-fireplace-repair.webp" width="1254" height="1254" alt="" fetchpriority="high" decoding="async">
+<template data-hero-slides>
+  <img src="../assets/images/fireplace-repair/firebox-firebrick-replacement.jpg" alt="" decoding="async">
+  <img src="../assets/images/fireplace-repair/refractory-panel-replacement.jpg" alt="" decoding="async">
+</template>
 <div class="sc-service__hero-content">
 <h1 id="fireplace-repair-title">Fireplace Repair in Austin, TX</h1>
-<p>A fireplace takes a lot of heat, year after year. Over time, firebrick cracks, mortar joints crumble, refractory panels break, and dampers rust shut. Santa Chimney Sweep repairs the parts that keep your fire safely contained. Our technician first identifies your fireplace type and the real cause of the damage, because the right repair depends on both.</p>
+<p>Santa Chimney Sweep repairs cracked firebrick, damaged refractory panels, worn mortar, and stuck dampers. We assess your fireplace before recommending a repair.</p>
 <div class="sc-service__actions"><a class="sc-service__button" href="https://online-booking.workiz.com/?ac=0245991a37759fe4fbdd2ca3a2aea52c72938a4e0fd630eba2b4b062a5e4f580">Book Fireplace Repair <span aria-hidden="true">↗</span></a><a class="sc-service__button sc-service__button--outline" href="tel:+15129370590">Call (512) 937-0590</a></div>
 <div class="sc-ads-trust" aria-label="Santa Chimney Sweep reviews and credentials">
       <div class="sc-ads-trust__reviews">
@@ -316,7 +320,6 @@
 <li><h3 class="sc-service__icon-heading"><span class="sc-service__icon" aria-hidden="true"><img class="sc-service__icon-image" src="../assets/brand/web/chimney_inspection_magnifier_icon-128.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><span>Fireplace Working Differently</span></h3><p>A damper that sticks, a fire that's hard to start, or a gas fireplace that won't light or keeps shutting off are all signs something has changed. Write down what you notice and when. It helps our technician find the cause faster.</p></li>
 <li><h3 class="sc-service__icon-heading"><span class="sc-service__icon" aria-hidden="true"><img class="sc-service__icon-image" src="../assets/brand/web/chimney_leak_repair_icon-128.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><span>Water or Dampness Around the Fireplace</span></h3><p>Rust on the damper, stains on the firebox walls, or a musty smell after rain usually mean water is coming down the chimney. The fix is often on the roof, not in the fireplace. See <a href="https://www.santachimneys.com/services/chimney-repair/chimney-leak-repair/">chimney leak repair</a>.</p></li>
 <li><h3 class="sc-service__icon-heading"><span class="sc-service__icon" aria-hidden="true"><img class="sc-service__icon-image" src="../assets/brand/web/fireplace_repair_icon_with_flame_and_trowel-128.webp" width="128" height="128" alt="" loading="lazy" decoding="async"></span><span>Dirty Fireplace With No Visible Damage</span></h3><p>Heavy soot and ash without cracks or loose parts usually point to a cleaning need, not a repair. See <a href="https://www.santachimneys.com/services/fireplace-cleaning/">fireplace cleaning</a>.</p></li></ul>
-<aside class="sc-service__signs-safety"><p>If smoke keeps entering your home, or you see loose or broken firebox material, stop using the fireplace until our technician has checked it.</p><p><strong>Smell gas?</strong> Leave immediately. Avoid switches, phones, and anything that could spark while inside. From a safe location, call 911 and <a href="https://www.texasgasservice.com/safety/if-you-smell-gas">Texas Gas Service</a> at <a href="tel:8009595325">800-959-5325</a>.</p></aside>
 </div>
 </section>
 
@@ -452,7 +455,12 @@
 <section class="sc-service__section sc-service__related" aria-labelledby="other-services-title">
   <div class="sc-service__container">
     <h2 id="other-services-title">Related Services</h2>
-    <ul class="sc-service__related-grid" role="list" tabindex="0" aria-label="Related services">
+    <div class="sc-service__related-controls" hidden>
+      <button type="button" data-related-step="-1" aria-label="Previous service" aria-controls="other-services-track"><span aria-hidden="true">←</span></button>
+      <button type="button" data-related-pause aria-controls="other-services-track">Pause</button>
+      <button type="button" data-related-step="1" aria-label="Next service" aria-controls="other-services-track"><span aria-hidden="true">→</span></button>
+    </div>
+    <ul id="other-services-track" class="sc-service__related-grid" role="list" tabindex="0" aria-label="Related services">
       <li>
         <a href="../chimney-sweeping/" aria-labelledby="other-service-chimney-sweeping">
           <img src="../assets/images/service-cards/chimney-sweeping.webp" width="640" height="640" alt="" loading="lazy" decoding="async">
@@ -524,31 +532,11 @@
         </a>
       </li>
       <li>
-        <a href="../dryer-vent-repair/" aria-labelledby="other-service-dryer-vent-repair">
-          <img src="../assets/images/service-cards/dryer-vent-repair.webp" width="372" height="514" alt="" loading="lazy" decoding="async">
-          <div class="sc-service__related-copy">
-            <h3 id="other-service-dryer-vent-repair">Dryer Vent Repair &amp; Replacement</h3>
-            <p>Fix or replace damaged dryer vent sections.</p>
-            <span aria-hidden="true">Explore service →</span>
-          </div>
-        </a>
-      </li>
-      <li>
         <a href="../air-duct-cleaning/" aria-labelledby="other-service-air-duct-cleaning">
           <img src="../assets/images/service-cards/air-duct-cleaning.webp" width="376" height="514" alt="" loading="lazy" decoding="async">
           <div class="sc-service__related-copy">
             <h3 id="other-service-air-duct-cleaning">Air Duct Cleaning</h3>
             <p>Remove dust and debris from your air ducts.</p>
-            <span aria-hidden="true">Explore service →</span>
-          </div>
-        </a>
-      </li>
-      <li>
-        <a href="../air-duct-repair/" aria-labelledby="other-service-air-duct-repair">
-          <img src="../assets/images/service-cards/air-duct-repair.webp" width="494" height="510" alt="" loading="lazy" decoding="async">
-          <div class="sc-service__related-copy">
-            <h3 id="other-service-air-duct-repair">Air Duct Repair &amp; Sealing</h3>
-            <p>Fix damaged ductwork and seal air leaks.</p>
             <span aria-hidden="true">Explore service →</span>
           </div>
         </a>
