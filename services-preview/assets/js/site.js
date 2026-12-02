@@ -74,7 +74,7 @@
 (function () {
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function rotateCards(track, viewport) {
+  function rotateCards(track, pauseOnTouch = false) {
     if (track.children.length < 2) return;
 
     let visible = !("IntersectionObserver" in window);
@@ -96,8 +96,7 @@
 
     function schedule() {
       window.clearInterval(timer);
-      if (viewport && !viewport.matches) return;
-      const interaction = viewport ? ":focus-within" : ":hover, :focus-within";
+      const interaction = window.matchMedia("(hover: hover)").matches ? ":hover, :focus-within" : ":focus-within";
       if (reducedMotion.matches || !visible || document.hidden || touching || track.matches(interaction)) return;
       timer = window.setInterval(advance, 2000);
     }
@@ -105,18 +104,16 @@
     for (const event of ["focusin", "focusout"]) {
       track.addEventListener(event, () => queueMicrotask(schedule));
     }
-    if (viewport) {
+    if (pauseOnTouch) {
       for (const event of ["touchstart", "touchend", "touchcancel"]) {
         track.addEventListener(event, touch => {
           touching = touch.touches.length > 0;
           schedule();
         }, { passive: true });
       }
-      viewport.addEventListener("change", schedule);
-    } else {
-      track.addEventListener("mouseenter", schedule);
-      track.addEventListener("mouseleave", schedule);
     }
+    track.addEventListener("mouseenter", schedule);
+    track.addEventListener("mouseleave", schedule);
     reducedMotion.addEventListener("change", schedule);
     document.addEventListener("visibilitychange", schedule);
 
@@ -131,14 +128,10 @@
   }
 
   document.querySelectorAll(".sc-service__reviews .sc-service__review-grid").forEach(track => rotateCards(track));
-  const mobile = window.matchMedia("(max-width: 540px)");
-  document.querySelectorAll(".sc-service__related-grid").forEach(track => rotateCards(track, mobile));
+  document.querySelectorAll(".sc-service__related-grid").forEach(track => rotateCards(track, true));
 })();
 
-(function () {
-  const timeline = document.querySelector(".sc-service__decision-timeline");
-  if (!timeline) return;
-
+document.querySelectorAll(".sc-service__decision-timeline").forEach(timeline => {
   const steps = [...timeline.querySelectorAll(".sc-service__timeline-step")];
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   let frame = 0;
@@ -168,7 +161,7 @@
   window.addEventListener("load", schedule, { once: true });
   reducedMotion.addEventListener("change", schedule);
   schedule();
-})();
+});
 
 (function () {
   document.querySelectorAll("[data-hero-slides]").forEach(template => {
@@ -245,7 +238,7 @@
 })();
 
 (function () {
-  const page = document.querySelector(".sc-service--repair");
+  const page = document.querySelector(".sc-service");
   if (!page || !("IntersectionObserver" in window) ||
       window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
