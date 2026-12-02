@@ -80,48 +80,25 @@
     let visible = !("IntersectionObserver" in window);
     let timer;
     let touching = false;
-    let paused = false;
 
-    function move(direction = 1) {
+    function move() {
       const cards = track.children;
       const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
       const end = track.scrollWidth - track.clientWidth;
       if (step <= 0 || end <= 1) return;
 
-      const wraps = direction > 0 ? track.scrollLeft >= end - 2 : track.scrollLeft <= 2;
+      const wraps = track.scrollLeft >= end - 2;
       const target = wraps
-        ? (direction > 0 ? 0 : end)
-        : Math.min(end, Math.max(0, (Math.round(track.scrollLeft / step) + direction) * step));
+        ? 0
+        : Math.min(end, Math.max(0, (Math.round(track.scrollLeft / step) + 1) * step));
       track.scrollTo({ left: target, behavior: wraps || reducedMotion.matches ? "instant" : "smooth" });
     }
 
     function schedule() {
       window.clearInterval(timer);
       const interaction = window.matchMedia("(hover: hover)").matches ? ":hover, :focus-within" : ":focus-within";
-      if (reducedMotion.matches || !visible || document.hidden || touching || paused || track.matches(interaction)) return;
+      if (reducedMotion.matches || !visible || document.hidden || touching || track.matches(interaction)) return;
       timer = window.setInterval(move, 2000);
-    }
-
-    const controls = track.previousElementSibling;
-    if (controls?.matches(".sc-service__related-controls")) {
-      const pauseButton = controls.querySelector("[data-related-pause]");
-      pauseButton.addEventListener("click", () => {
-        paused = !paused;
-        pauseButton.textContent = paused ? "Play" : "Pause";
-        schedule();
-      });
-      for (const button of controls.querySelectorAll("[data-related-step]")) {
-        button.addEventListener("click", () => {
-          move(Number(button.dataset.relatedStep));
-          schedule();
-        });
-      }
-      function syncMotionPreference() {
-        pauseButton.hidden = reducedMotion.matches;
-      }
-      reducedMotion.addEventListener("change", syncMotionPreference);
-      syncMotionPreference();
-      controls.hidden = false;
     }
 
     for (const event of ["focusin", "focusout"]) {
