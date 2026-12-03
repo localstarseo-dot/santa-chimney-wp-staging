@@ -188,6 +188,7 @@ document.querySelectorAll(".sc-service__decision-timeline").forEach(timeline => 
       image.className = "sc-service__hero-image sc-service__hero-image--incoming";
       image.alt = "";
       image.decoding = "async";
+      image.fetchPriority = "low";
       image.src = sources[index];
       const ready = image.decode().then(() => true, () => false);
       return { image, ready, index };
@@ -215,12 +216,14 @@ document.querySelectorAll(".sc-service__decision-timeline").forEach(timeline => 
     function schedule() {
       const run = ++revision;
       window.clearTimeout(timer);
-      if (!canPlay()) return;
+      if (!current.complete || !canPlay()) return;
 
       pending ??= prepare((position + 1) % sources.length);
       timer = window.setTimeout(() => advance(run), 3000);
     }
 
+    current.addEventListener("load", schedule, { once: true });
+    current.addEventListener("error", schedule, { once: true });
     document.addEventListener("visibilitychange", schedule);
     hero.addEventListener("focusin", schedule);
     hero.addEventListener("focusout", () => window.requestAnimationFrame(schedule));

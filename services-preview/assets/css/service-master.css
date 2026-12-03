@@ -1580,7 +1580,7 @@
 .sc-service__signs-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
   gap: clamp(14px, 2vw, 24px);
   margin: 0;
   padding: 0;
@@ -1681,7 +1681,7 @@
 
 .sc-service__pricing-details {
   display: grid;
-  align-items: start;
+  align-items: stretch;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 22px);
 }
@@ -1803,7 +1803,7 @@
 
 .sc-service__approach .sc-service__cards {
   grid-template-columns: minmax(0, 1fr);
-  align-items: start;
+  align-items: stretch;
 }
 
 @media (width > 700px) {
@@ -2312,7 +2312,7 @@
 
 .sc-service__fireplace-repair-grid {
   display: grid;
-  align-items: start;
+  align-items: stretch;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1rem;
   margin-top: 1rem;
@@ -3089,4 +3089,67 @@
 
 .sc-service__comparison-gallery img {
   aspect-ratio: 4 / 3;
+}
+
+.sc-service__duct-material-cards {
+  display: grid;
+  align-items: stretch;
+  gap: clamp(16px, 2vw, 24px);
+}
+
+.sc-service__duct-material-cards > article {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #ffffff2e;
+  border-radius: 16px;
+  background: #192126;
+  color: #fff;
+}
+
+.sc-service__duct-material-cards .sc-service__photo img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 0;
+}
+
+.sc-service__duct-material-cards h3 {
+  margin: 20px 20px 12px;
+  font-size: clamp(20px, 2.2vw, 26px);
+}
+
+.sc-service__duct-material-cards dl {
+  margin: 0;
+  padding: 0 20px 20px;
+  line-height: 1.5;
+}
+
+.sc-service__duct-material-cards dt {
+  font-weight: 700;
+}
+
+.sc-service__duct-material-cards dd {
+  margin: 3px 0 12px;
+  color: #d7dee3;
+}
+
+.sc-service__duct-material-cards dd:last-child {
+  margin-bottom: 0;
+}
+
+@media (width >= 800px) {
+  .sc-service__duct-material-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.sc-service__signs-grid:has(details[open]),
+.sc-service__approach .sc-service__cards:has(details[open]) {
+  align-items: start;
+}
+
+@media (width >= 800px) {
+  .sc-service__duct-material-cards h3 {
+    min-block-size: 2lh;
+  }
 }
