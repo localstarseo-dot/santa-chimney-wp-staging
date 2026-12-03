@@ -2381,28 +2381,70 @@
   aspect-ratio: 3 / 2;
 }
 
-.sc-service__wood-stove-comparison {
-  max-width: 880px;
-  margin: 0 auto;
+#wood-stove-services-comparison {
+  text-align: center;
+  margin-inline: auto;
+  text-wrap: balance;
 }
 
-.sc-service__wood-stove-comparison img {
-  aspect-ratio: auto;
+.sc-service__wood-stove-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(16px, 3vw, 28px);
+  max-width: 52rem;
+  margin: 0 auto 24px;
+}
+
+.sc-service__wood-stove-comparison figure {
+  min-width: 0;
+  margin: 0;
 }
 
 .sc-service__wood-stove-comparison figcaption {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .75rem;
-  margin-top: .75rem;
-  color: #d7dee3;
-  font-size: .875rem;
-  line-height: 1.4;
+  gap: 4px;
+  margin-bottom: 12px;
+  color: var(--ink);
   text-align: center;
+  line-height: 1.35;
 }
 
 .sc-service__wood-stove-comparison figcaption strong {
-  color: #fff;
+  font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+}
+
+.sc-service__wood-stove-comparison figcaption span {
+  color: #4d5860;
+}
+
+.sc-service__wood-stove-crop {
+  position: relative;
+  aspect-ratio: 640 / 853;
+  overflow: hidden;
+  border-radius: 16px;
+  background: #27282a;
+}
+
+.sc-service__wood-stove-crop img {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+}
+
+.sc-service__wood-stove-crop--right img {
+  left: auto;
+  right: 0;
+}
+
+@media (width <= 600px) {
+  .sc-service__wood-stove-comparison {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 24rem;
+  }
 }
 
 @media (width > 700px) {
