@@ -3189,3 +3189,74 @@
     object-position: 70% center;
   }
 }
+
+.sc-service--child .sc-service__hero-image[src*="/second-batch-service-photos/"] {
+  object-position: center;
+}
+
+.sc-service--child .sc-service__hero-image[src$="/limestone-refacing-hero.jpg"] {
+  object-position: 50% 57%;
+}
+
+@media (width <= 600px) {
+  .sc-service--child .sc-service__hero-image[src$="/roof-wildlife-activity.jpg"] {
+    object-position: 72% center;
+  }
+
+  .sc-service--child .sc-service__hero-image[src$="/06-refractory-panel-installation.jpg"] {
+    object-position: 45% center;
+  }
+
+  .sc-service--child .sc-service__hero-image[src$="/prefabricated-fireplace-repair.jpg"] {
+    object-position: 65% center;
+  }
+
+  .sc-service--child .sc-service__hero-image[src$="/02-fireplace-damper-inspection.jpg"] {
+    object-position: 62% center;
+  }
+}
+
+.sc-service--child .sc-service__photo img[src$="/rigid-steel-liner.jpg"] {
+  object-position: 72% center;
+}
+
+.sc-service__parent-detail-photo {
+  margin-block: 0.8rem 1rem;
+}
+
+.sc-service__parent-detail-photo img {
+  aspect-ratio: 4 / 3;
+}
+
+.sc-service__timeline-gallery--single {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.sc-service__timeline-gallery--single > img:last-child:nth-child(odd) {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+}
+
+.sc-service__parent-timeline .sc-service__timeline-gallery img {
+  object-fit: cover;
+}
+
+.sc-service__parent-timeline {
+  margin-block-end: 24px;
+}
+
+.sc-service__parent-timeline .sc-service__timeline-card :is(dt, dd) {
+  color: inherit;
+}
+
+@media (width <= 740px) {
+  :is(.sc-service__parent-timeline, .sc-service__child-photo-timeline)
+    .sc-service__timeline-card:has(> .sc-service__mascot--timeline) {
+    display: block;
+  }
+
+  :is(.sc-service__parent-timeline, .sc-service__child-photo-timeline) .sc-service__mascot--timeline {
+    display: block;
+    margin: 12px 0 0 auto;
+  }
+}
