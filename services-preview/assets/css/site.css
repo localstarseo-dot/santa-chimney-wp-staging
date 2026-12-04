@@ -188,3 +188,15 @@ body:has(.sc-ads-float-actions) {
 .scs-service-directory a:hover { background:#f7f3f0; }
 .scs-service-directory a:focus-visible { outline:3px solid #941416; outline-offset:3px; }
 @media(max-width:600px) { .scs-service-directory { grid-template-columns:1fr; } }
+
+.scs-child-directory {
+  margin-top: 3rem;
+}
+
+.scs-child-directory section + section {
+  margin-top: 1.75rem;
+}
+
+.scs-child-directory .scs-service-directory {
+  margin-top: 0.75rem;
+}

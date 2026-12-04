@@ -979,7 +979,9 @@
 
 #scs-service-stats .scs-lp__container {
   width: 100%;
+  max-width: none;
   margin-inline: auto;
+  padding-inline: 0;
 }
 
 #scs-service-stats .scs-stats-pro__layout {
@@ -1151,10 +1153,6 @@
 /* Small tablet and mobile */
 
 @media (max-width: 720px) {
-  #scs-service-stats .scs-lp__container {
-    width: 100%;
-  }
-
   #scs-service-stats .scs-stats-pro__panel {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1348,8 +1346,13 @@
 
 .sc-service__icon-heading {
   display: flex;
+  flex-direction: row;
   align-items: center;
-  gap: 12px;
+  gap: 8px;
+}
+
+.sc-service__cards--three .sc-service__icon-heading {
+  font-size: 21px;
 }
 
 .sc-service__icon {
@@ -1368,11 +1371,6 @@
   width: 34px;
   height: 34px;
   object-fit: contain;
-}
-
-.sc-service__why .sc-service__icon-heading {
-  flex-direction: column;
-  align-items: flex-start;
 }
 
 .sc-service__mascot {
@@ -1618,10 +1616,6 @@
   font-size: clamp(21px, 2.3vw, 27px);
 }
 
-.sc-service__signs-grid > li > .sc-service__icon-heading {
-  align-items: flex-start;
-}
-
 .sc-service__signs-grid p:last-child {
   margin-bottom: 0;
 }
@@ -1807,15 +1801,15 @@
 }
 
 @media (width > 700px) {
-  .sc-service__approach .sc-service__cards:not(.sc-service__wood-stove-options) {
+  .sc-service__approach .sc-service__cards:not(.sc-service__wood-stove-options, .sc-service__cards--three) {
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
-  .sc-service__approach .sc-service__cards:not(.sc-service__wood-stove-options) > article {
+  .sc-service__approach .sc-service__cards:not(.sc-service__wood-stove-options, .sc-service__cards--three) > article {
     grid-column: span 2;
   }
 
-  .sc-service__approach .sc-service__cards:not(.sc-service__wood-stove-options) > article:last-child:nth-child(odd) {
+  .sc-service__approach .sc-service__cards:not(.sc-service__wood-stove-options, .sc-service__cards--three) > article:last-child:nth-child(odd) {
     grid-column: 2 / span 2;
   }
 }
@@ -2080,7 +2074,6 @@
 }
 
 .sc-service__inspection-signs .sc-service__icon-heading {
-  align-items: flex-start;
   font-size: clamp(20px, 2vw, 24px);
   text-wrap: initial;
 }
@@ -2487,11 +2480,6 @@
   color: #a21619;
 }
 
-.sc-service__wood-stove-options .sc-service__icon-heading {
-  flex-direction: row;
-  align-items: center;
-}
-
 .sc-service--dryer-vent-cleaning .sc-service__section-head {
   margin-inline: auto;
   text-align: center;
@@ -2515,20 +2503,10 @@
   text-align: center;
 }
 
-.sc-service--dryer-vent-cleaning .sc-service__approach .sc-service__icon-heading {
-  flex-direction: row;
-  align-items: center;
-}
-
 @media (width <= 700px) {
   .sc-service--dryer-vent-cleaning .sc-service__hero-image {
     object-position: 78% center;
   }
-}
-
-.sc-service--air-duct-cleaning .sc-service__approach .sc-service__icon-heading {
-  flex-direction: row;
-  align-items: center;
 }
 
 .sc-service--dryer-vent-cleaning .sc-service__signs > p {
@@ -2539,10 +2517,6 @@
 
 .sc-service--dryer-vent-cleaning .sc-service__signs-grid {
   grid-auto-rows: auto;
-}
-
-.sc-service--dryer-vent-cleaning .sc-service__signs-grid .sc-service__icon-heading {
-  align-items: flex-start;
 }
 
 [aria-labelledby="dryer-vent-cleaning-materials"] .sc-service__section-head {
@@ -3151,5 +3125,67 @@
 @media (width >= 800px) {
   .sc-service__duct-material-cards h3 {
     min-block-size: 2lh;
+  }
+}
+
+.sc-service--child .sc-service__section-head {
+  margin-inline: auto;
+  text-align: center;
+}
+
+.sc-service--child .sc-service__child-checklist {
+  margin-inline: auto;
+}
+
+.sc-service--child .sc-service__approach:has(.sc-service__section-head:last-child) .sc-service__section-head {
+  margin-bottom: 0;
+}
+
+.sc-service--child :is(.sc-service__cards, .sc-service__signs-grid) .sc-service__photo {
+  margin: 0 0 1rem;
+}
+
+.sc-service--child :is(.sc-service__cards, .sc-service__signs-grid) .sc-service__photo img {
+  aspect-ratio: 4 / 3;
+}
+
+@media (width > 700px) {
+  .sc-service--child .sc-service__approach .sc-service__cards--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+}
+
+.sc-service--child .sc-service__detail-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 24px);
+  max-width: 740px;
+  margin: 0 auto clamp(24px, 3vw, 32px);
+}
+
+.sc-service--child .sc-service__detail-comparison img {
+  aspect-ratio: 4 / 3;
+}
+
+.sc-service--child .sc-service__detail-comparison figcaption {
+  color: var(--ink);
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.sc-service__child-photo-timeline .sc-service__timeline-gallery img {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+@media (width <= 600px) {
+  .sc-service--child .sc-service__hero-image[src$="/cap-install.jpg"] {
+    object-position: 66% center;
+  }
+
+  .sc-service--child .sc-service__hero-image[src$="/03-chimney-masonry-repair.webp"] {
+    object-position: 70% center;
   }
 }
